@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JavaScript Events — ինտերակտիվ դասարան</title>
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--ink:#182338;--muted:#627089;--accent:#5b5ce2;--accent2:#11a7a0;--line:#e2e8f0;--good:#16834a;--bad:#c43b4d;--soft:#eef0ff;--shadow:0 12px 35px #1d2b4610}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}button,input{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:10px 15px;background:var(--accent);color:white;font-weight:650;transition:.18s}button:hover{filter:brightness(1.07);transform:translateY(-1px)}button.secondary{background:#edf0f7;color:var(--ink)}button.outline{background:white;color:var(--accent);border:1px solid #c9cbfa}.wrap{max-width:1120px;margin:auto;padding:24px}.hero{background:linear-gradient(125deg,#242b67,#5b5ce2 60%,#12a8a0);color:white;padding:30px;border-radius:24px;box-shadow:var(--shadow);position:relative;overflow:hidden}.hero:after{content:"{ }";position:absolute;right:28px;top:5px;font-size:110px;opacity:.12;font-weight:900}.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:12px;font-weight:800;opacity:.8}.hero h1{font-size:clamp(28px,5vw,46px);line-height:1.1;margin:8px 0}.hero p{max-width:720px;margin:10px 0 0;color:#e8eaff}.pill{display:inline-block;border:1px solid #ffffff55;border-radius:99px;padding:5px 10px;font-size:12px;margin:12px 6px 0 0}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}.tabs button{background:#e8eaf5;color:#39435c}.tabs button.active{background:var(--accent);color:#fff}.panel{display:none}.panel.active{display:block}.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;margin:14px 0;box-shadow:var(--shadow)}h2{font-size:23px;margin:0 0 8px}h3{font-size:17px;margin:0 0 8px}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.three{grid-template-columns:repeat(3,minmax(0,1fr))}.question{padding:15px;border:1px solid var(--line);border-radius:15px;margin:12px 0}.options{display:grid;gap:8px;margin-top:10px}.option{background:#f7f8fc;color:var(--ink);text-align:left;border:1px solid var(--line)}.option.chosen{border-color:var(--accent);background:var(--soft)}.feedback{margin-top:9px;font-size:14px;font-weight:650}.good{color:var(--good)}.bad{color:var(--bad)}.progress{height:8px;background:#e8ebf3;border-radius:20px;overflow:hidden;margin:12px 0}.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));width:0;transition:.3s}.demo-stage{background:#f6f8ff;border:1px dashed #c8cbea;border-radius:18px;padding:20px;text-align:center;min-height:170px;display:grid;place-items:center}.demo-stage button{margin:5px}.demo-output{font-weight:700;color:var(--accent);min-height:30px;margin-top:12px}.code{background:#111827;color:#e7edf8;border-radius:14px;padding:15px;overflow:auto;font:13px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre}.inline-code{background:#f0f1fa;padding:2px 6px;border-radius:6px;color:#494ac3}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row input{flex:1;min-width:150px;padding:11px;border:1px solid var(--line);border-radius:10px}.flash-wrap{perspective:1000px}.flash{min-height:205px;border:0;background:linear-gradient(135deg,#5b5ce2,#13a59e);width:100%;border-radius:20px;padding:24px;color:white;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}.flash .term{font-size:27px;font-weight:850}.flash .hint{font-size:13px;opacity:.8;margin-top:10px}.flash .answer{font-size:17px;margin-top:12px}.tag{font-size:12px;color:var(--accent);font-weight:800;letter-spacing:.08em}.event-list{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.event-chip{background:#f1f2ff;color:#4042a7;border:1px solid #dfe0ff;padding:12px 8px;border-radius:12px;text-align:center;font-weight:750}.event-chip small{display:block;color:#6d7197;font-weight:500}.callout{background:#effaf7;border-left:4px solid var(--accent2);padding:12px 15px;border-radius:10px;margin:12px 0}.footer{text-align:center;color:var(--muted);font-size:13px;padding:24px}.score{font-size:30px;font-weight:900;color:var(--accent)}.hidden{display:none!important}
+@media(max-width:720px){.wrap{padding:14px}.grid,.three{grid-template-columns:1fr}.event-list{grid-template-columns:repeat(2,1fr)}.hero{padding:23px}.card{padding:17px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+
+ <h1>JavaScript Events</h1>
+
+</header>
+<nav class="tabs" aria-label="Դասի բաժիններ">
+ <button class="active" data-tab="warmup">1. DOM-ի կրկնություն</button><button data-tab="concept">2. Նոր թեմա</button><button data-tab="lab">3. Փորձարկիր</button><button data-tab="cards">4. Ֆլեշ քարտեր</button><button data-tab="quiz">5. Ամփոփիչ խաղ</button>
+</nav>
+
+<section id="warmup" class="panel active">
+ <div class="card">
+  <div class="tag">ՍԿՍԵՆՔ ՄՏԱԾԵԼՈՒՑ</div><h2>Ի՞նչ ենք հիշում DOM-ից։</h2>
+  <p class="muted">Պատասխանի՛ր հարցերին։ Յուրաքանչյուր պատասխանից հետո կտեսնես բացատրությունը։</p>
+  <div class="progress"><span id="domProgress"></span></div><div id="domQuestions"></div>
+  <div class="row"><button id="domNext">Հաջորդ հարցը</button><button class="secondary" id="domReset">Սկսել սկզբից</button><span class="muted" id="domCount">Հարց 1 / 4</span></div>
+ </div>
+</section>
+
+<section id="concept" class="panel">
+ <div class="card"><div class="tag">ՆՈՐ ԳԻՏԵԼԻՔ</div><h2>Ի՞նչ է իրադարձությունը (Event)։</h2>
+  <p>Իրադարձությունը գործողություն կամ պատահույթ է, որը տեղի է ունենում բրաուզերում։ Օրինակ՝ օգտատերը սեղմում է կոճակը, մուտքագրում տեքստ, շարժում մկնիկը կամ ուղարկում ձևաթուղթը։</p>
+  <div class="event-list">
+   <div class="event-chip">click<small>սեղմում</small></div><div class="event-chip">input<small>մուտքագրում</small></div><div class="event-chip">mouseover<small>մկնիկը տարրի վրա</small></div><div class="event-chip">submit<small>ձևաթղթի ուղարկում</small></div><div class="event-chip">keydown<small>ստեղնի սեղմում</small></div><div class="event-chip">change<small>արժեքի փոփոխություն</small></div><div class="event-chip">dblclick<small>կրկնակի սեղմում</small></div><div class="event-chip">mouseout<small>մկնիկը հեռանում է</small></div>
+  </div>
+ </div>
+ <div class="grid">
+  <div class="card"><h3>Event Listener — ունկնդիր</h3><p>Հետևում է ընտրված տարրի որոշակի իրադարձությանը։ Երբ իրադարձությունը տեղի է ունենում, գործարկում է նշված մշակիչը։</p></div>
+  <div class="card"><h3>Event Handler — մշակիչ</h3><p>Ֆունկցիան կամ կոդի հատվածն է, որն աշխատում է իրադարձության առաջանալուց հետո։</p></div>
+ </div>
+ <div class="card"><h2>Հիմնական կառուցվածքը</h2>
+  <pre class="code">element.addEventListener("click", function() {
+  // Գործողությունը՝ սեղմելուց հետո
+});</pre>
+  <p><b>Բացատրություն.</b> <code class="inline-code">element</code>՝ HTML տարրը, <code class="inline-code">"click"</code>՝ իրադարձության տեսակը, <code class="inline-code">function()</code>՝ մշակիչ ֆունկցիան։</p>
+  <div class="callout"><b>Հիշի՛ր.</b> addEventListener()-ը թույլ է տալիս նույն տարրին ավելացնել մի քանի ունկնդիր՝ առանց HTML-ի մեջ JavaScript գրելու։</div>
+ </div>
+ <div class="card"><h2>Կանխատեսի՛ր արդյունքը</h2><p>Եթե կոդում <code class="inline-code">"click"</code>-ը փոխենք <code class="inline-code">"mouseover"</code>-ով, ե՞րբ կաշխատի ֆունկցիան։</p>
+  <div class="options" id="predictOptions"><button class="option" data-correct="false">Երբ սեղմենք կոճակը</button><button class="option" data-correct="true">Երբ մկնիկը հայտնվի տարրի վրա</button><button class="option" data-correct="false">Երբ էջը բեռնվի</button></div><div id="predictFeedback" class="feedback"></div>
+ </div>
+</section>
+
+<section id="lab" class="panel">
+ <div class="card"><div class="tag">LIVE DEMO · ՓՈՐՁԱՐԿԻՐ ԻՆՔԴ</div><h2>1. Click — կոճակը լսում է քեզ</h2>
+  <p>Սեղմի՛ր կոճակը և հետևի՛ր՝ ինչպես է JavaScript-ը փոխում DOM-ի բովանդակությունը։</p>
+  <div class="demo-stage"><div><button id="clickDemo">Սեղմի՛ր ինձ</button><div id="clickResult" class="demo-output">Սպասում եմ քո գործողությանը…</div></div></div>
+  <pre class="code">const btn = document.getElementById("clickDemo");
+const result = document.getElementById("clickResult");
+
+btn.addEventListener("click", () => {
+  result.textContent = "Իրադարձությունը տեղի ունեցավ։";
+});</pre>
+ </div>
+ <div class="card"><h2>2. Input — էջը արձագանքում է մուտքագրմանը</h2><p>Գրի՛ր քո անունը։ Ամեն նոր տառի հետ արդյունքը կթարմացվի։</p>
+  <div class="row"><input id="nameDemo" placeholder="Մուտքագրիր անունդ…" aria-label="Անունը"><button class="secondary" id="clearName">Մաքրել</button></div><div id="nameResult" class="demo-output">Քո անունը կհայտնվի այստեղ։</div>
+  <pre class="code">nameInput.addEventListener("input", () => {
+  result.textContent = "Բարև, " + nameInput.value;
+});</pre>
+ </div>
+ <div class="card"><h2>3. Mouseover / Mouseout — մկնիկի շարժում</h2><p>Մկնիկը պահի՛ր քարտի վրա, ապա հեռացրո՛ւ։</p>
+  <div id="hoverDemo" class="demo-stage" style="transition:.2s"><div><div style="font-size:42px">✨</div><b>Սա ինտերակտիվ քարտ է</b><div class="muted">Մկնիկը բեր այստեղ</div></div></div>
+  <p id="hoverResult" class="demo-output">Սպասում եմ mouseover իրադարձությանը։</p>
+ </div>
+ <div class="card"><h2>4. Submit — ձևաթղթի ուղարկում</h2><p>Ուղարկի՛ր մինի ձևաթուղթը։ Էջը չի վերալիցքավորվի, քանի որ կօգտագործենք <code class="inline-code">preventDefault()</code>։</p>
+  <form id="demoForm"><div class="row"><input id="emailDemo" type="email" placeholder="Էլ․ փոստի օրինակ" required><button type="submit">Ուղարկել</button></div></form><div id="formResult" class="demo-output"></div>
+  <pre class="code">form.addEventListener("submit", (event) => {
+  event.preventDefault();
+  result.textContent = "Ձևաթուղթն ընդունվեց։";
+});</pre>
+ </div>
+ <div class="card"><h2>5. Փորձարկիր event օբյեկտը</h2><p>Սեղմի՛ր տարածքի ցանկացած կետում։ Կտեսնես, թե որ տարրի վրա է տեղի ունեցել իրադարձությունը։</p><div id="eventArea" class="demo-stage" style="cursor:crosshair"><b>Սեղմի՛ր այս տարածքում</b></div><div id="eventInfo" class="demo-output">event.target-ի տվյալները կհայտնվեն այստեղ։</div>
+  <pre class="code">eventArea.addEventListener("click", (event) => {
+  console.log(event.target);
+});</pre>
+ </div>
+</section>
+
+<section id="cards" class="panel">
+ <div class="card"><div class="tag">ՀԻՇՈՂՈՒԹՅԱՆ ՄԱՐԶՈՒՄ</div><h2>Ֆլեշ քարտեր</h2><p class="muted">Նախ փորձի՛ր պատասխանել մտքում, հետո սեղմի՛ր քարտը՝ բացահայտելու բացատրությունը։</p>
+  <div class="flash-wrap"><button class="flash" id="flashCard"><span class="tag" style="color:#e7e8ff">ՀԱՐՑ / ՊԱՏԱՍԽԱՆ</span><span class="term" id="flashTerm">Event</span><span class="hint" id="flashHint">Սեղմիր՝ պատասխանը տեսնելու համար</span><span class="answer hidden" id="flashAnswer"></span></button></div>
+  <div class="row" style="justify-content:center;margin-top:14px"><button class="secondary" id="prevCard">← Նախորդ</button><span id="flashCount" class="muted">1 / 8</span><button id="nextCard">Հաջորդ →</button></div>
+  <div class="row" style="justify-content:center;margin-top:10px"><button class="outline" id="shuffleCards">Խառնել քարտերը</button></div>
+ </div>
+ <div class="card"><h2>Արագ համապատասխանեցում</h2><p>Ընտրի՛ր ճիշտ իրադարձությունը յուրաքանչյուր իրավիճակի համար։</p><div id="matchGame"></div><div id="matchFeedback" class="feedback"></div><button id="checkMatch">Ստուգել համապատասխանեցումները</button></div>
+</section>
+
+<section id="quiz" class="panel">
+ <div class="card"><div class="tag">ՎԵՐՋՆԱԿԱՆ ՄԱՐՏԱՀՐԱՎԵՐ</div><h2>Ի՞նչ ես սովորել։</h2><p class="muted">Ընտրի՛ր ճիշտ պատասխանը։ Վերջում կտեսնես արդյունքդ և կարճ բացատրությունները։</p>
+  <div class="progress"><span id="quizProgress"></span></div><div id="quizArea"></div><div class="row"><button id="quizNext">Հաջորդը</button><button class="secondary" id="quizRestart">Վերսկսել</button><span id="quizCount" class="muted">Հարց 1 / 5</span></div><div id="quizFinal" class="hidden" style="text-align:center;margin-top:18px"><div class="score" id="quizScore"></div><p id="quizMessage"></p></div>
+ </div>
+ <div class="card"><h2>Ելքի տոմս 🎟️</h2><p>Ավարտի՛ր նախադասություններից մեկը՝ բարձրաձայն կամ գրավոր։</p><ul><li>Այսօր ես հասկացա, որ իրադարձությունը…</li><li>addEventListener()-ը պետք է, որպեսզի…</li><li>Իմ նախագծում ես կավելացնեմ…</li><li>Ինձ համար դեռ հարց է…</li></ul></div>
+</section>
+<div class="footer">Ստեղծված է դասարանում ցուցադրելու, միասին փորձարկելու և քննարկելու համար։ Կարող ես բացել այս HTML ֆայլը անմիջապես բրաուզերում։</div>
+</div>
+<script>
+// Նավիգացիա
+const tabs=[...document.querySelectorAll('.tabs button')];
+tabs.forEach(b=>b.addEventListener('click',()=>{tabs.forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===b.dataset.tab));}));
+
+// DOM-ի ամփոփիչ հարցեր
+const domQs=[
+ {q:'Ի՞նչ է DOM-ը։',o:['JavaScript-ի գրադարան','HTML փաստաթղթի օբյեկտային ներկայացումը','CSS-ի տեսակ'],a:1,e:'DOM-ը HTML փաստաթուղթը ներկայացնում է որպես օբյեկտների ծառ, որի տարրերը JavaScript-ով կարող ենք գտնել ու փոփոխել։'},
+ {q:'Ո՞ր մեթոդով ենք ընտրում տարրը ըստ ID-ի։',o:['document.getElementById()','document.getElementsByClassName()','document.createElement()'],a:0,e:'getElementById() մեթոդը վերադարձնում է նշված id-ով տարրը։'},
+ {q:'Ի՞նչ է անում textContent-ը։',o:['Փոխում է տարրի տեքստային բովանդակությունը','Փոխում է էջի հասցեն','Ավելացնում է CSS ֆայլ'],a:0,e:'textContent-ը կարդում կամ փոխում է տարրի տեքստային բովանդակությունը։'},
+ {q:'Ինչպե՞ս ենք ընտրում առաջին համապատասխան CSS ընտրիչով տարրը։',o:['document.querySelector()','document.write()','document.addEventListener()'],a:0,e:'querySelector() վերադարձնում է առաջին տարրը, որը համապատասխանում է CSS ընտրիչին։'}
+];let domIndex=0,domDone={};
+function renderDom(){const q=domQs[domIndex];document.getElementById('domCount').textContent=`Հարց ${domIndex+1} / ${domQs.length}`;document.getElementById('domProgress').style.width=(Object.keys(domDone).length/domQs.length*100)+'%';document.getElementById('domQuestions').innerHTML=`<div class="question"><b>${q.q}</b><div class="options">${q.o.map((v,i)=>`<button class="option ${domDone[domIndex]?.pick===i?'chosen':''}" data-i="${i}">${v}</button>`).join('')}</div><div class="feedback" id="domFeedback">${domDone[domIndex]?`<span class="${domDone[domIndex].pick===q.a?'good':'bad'}">${domDone[domIndex].pick===q.a?'Ճիշտ է։':'Փորձիր հիշել։'} </span>${q.e}`:''}</div></div>`;document.querySelectorAll('#domQuestions .option').forEach(b=>b.addEventListener('click',()=>{domDone[domIndex]={pick:+b.dataset.i};renderDom();}));}
+document.getElementById('domNext').addEventListener('click',()=>{domIndex=(domIndex+1)%domQs.length;renderDom()});document.getElementById('domReset').addEventListener('click',()=>{domIndex=0;domDone={};renderDom()});renderDom();
+
+// Կանխատեսման հարց
+ document.querySelectorAll('#predictOptions button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#predictOptions button').forEach(x=>x.classList.remove('chosen'));b.classList.add('chosen');document.getElementById('predictFeedback').innerHTML=b.dataset.correct==='true'?'<span class="good">Ճիշտ է։ mouseover-ը գործարկվում է, երբ ցուցիչը հայտնվում է տարրի վրա։</span>':'<span class="bad">Ոչ այնքան։ Մտածիր՝ ինչ է նշանակում mouseover։</span>';}));
+
+// Փորձարկման լաբորատորիա
+const clickDemo=document.getElementById('clickDemo');clickDemo.addEventListener('click',()=>{document.getElementById('clickResult').textContent='Ապրե՛ս։ click իրադարձությունը գործարկվեց։';});
+const nameDemo=document.getElementById('nameDemo');nameDemo.addEventListener('input',()=>{document.getElementById('nameResult').textContent=nameDemo.value?`Բարև, ${nameDemo.value}։ Էջը լսում է քո մուտքագրումը։`:'Քո անունը կհայտնվի այստեղ։';});document.getElementById('clearName').addEventListener('click',()=>{nameDemo.value='';nameDemo.dispatchEvent(new Event('input'));});
+const hoverDemo=document.getElementById('hoverDemo');hoverDemo.addEventListener('mouseover',()=>{hoverDemo.style.background='#e6fbf5';hoverDemo.style.borderColor='#11a7a0';document.getElementById('hoverResult').textContent='mouseover — մկնիկը տարրի վրա է։';});hoverDemo.addEventListener('mouseout',()=>{hoverDemo.style.background='#f6f8ff';hoverDemo.style.borderColor='#c8cbea';document.getElementById('hoverResult').textContent='mouseout — մկնիկը հեռացավ տարրից։';});
+document.getElementById('demoForm').addEventListener('submit',e=>{e.preventDefault();document.getElementById('formResult').textContent='✓ Ձևաթուղթն ուղարկվեց՝ առանց էջը վերալիցքավորելու։';});
+document.getElementById('eventArea').addEventListener('click',e=>{document.getElementById('eventInfo').textContent=`event.type = ${e.type} | event.target = <${e.target.tagName.toLowerCase()}>`;});
+
+// Ֆլեշ քարտեր
+const originalCards=[['Event','Բրաուզերում տեղի ունեցող գործողություն կամ պատահույթ։'],['Event Listener','Ունկնդիր, որը հետևում է ընտրված տարրի իրադարձությանը։'],['Event Handler','Ֆունկցիա կամ կոդ, որն աշխատում է իրադարձության ժամանակ։'],['addEventListener()','Մեթոդ՝ տարրին իրադարձության ունկնդիր ավելացնելու համար։'],['click','Իրադարձություն, որն առաջանում է տարրի վրա սեղմելիս։'],['input','Իրադարձություն, որն առաջանում է մուտքագրվող արժեքի փոփոխության ժամանակ։'],['event.target','Այն տարրը, որի վրա իրականում տեղի է ունեցել իրադարձությունը։'],['preventDefault()','Կանխում է իրադարձության հետ կապված բրաուզերի լռելյայն գործողությունը։']];let cards=[...originalCards],cardIndex=0,flipped=false;
+function showCard(){document.getElementById('flashTerm').textContent=cards[cardIndex][0];document.getElementById('flashAnswer').textContent=cards[cardIndex][1];document.getElementById('flashAnswer').classList.toggle('hidden',!flipped);document.getElementById('flashHint').textContent=flipped?'Սեղմիր՝ հարցին վերադառնալու համար':'Սեղմիր՝ պատասխանը տեսնելու համար';document.getElementById('flashCount').textContent=`${cardIndex+1} / ${cards.length}`;}
+document.getElementById('flashCard').addEventListener('click',()=>{flipped=!flipped;showCard()});document.getElementById('nextCard').addEventListener('click',()=>{cardIndex=(cardIndex+1)%cards.length;flipped=false;showCard()});document.getElementById('prevCard').addEventListener('click',()=>{cardIndex=(cardIndex-1+cards.length)%cards.length;flipped=false;showCard()});document.getElementById('shuffleCards').addEventListener('click',()=>{cards.sort(()=>Math.random()-.5);cardIndex=0;flipped=false;showCard()});showCard();
+
+// Համապատասխանեցման խաղ
+const matches=[{q:'Կոճակի վրա սեղմում',a:'click'},{q:'Տեքստային դաշտում մուտքագրում',a:'input'},{q:'Մկնիկը հայտնվում է տարրի վրա',a:'mouseover'},{q:'Ձևաթղթի ուղարկում',a:'submit'}];const matchOptions=['click','input','mouseover','submit'];document.getElementById('matchGame').innerHTML=matches.map((m,i)=>`<div class="row" style="margin:10px 0"><span style="flex:1">${m.q}</span><select id="match${i}" style="padding:9px;border:1px solid var(--line);border-radius:9px"><option value="">Ընտրիր…</option>${matchOptions.map(x=>`<option>${x}</option>`).join('')}</select></div>`).join('');document.getElementById('checkMatch').addEventListener('click',()=>{let score=0;matches.forEach((m,i)=>{if(document.getElementById('match'+i).value===m.a)score++});document.getElementById('matchFeedback').innerHTML=`<span class="${score===4?'good':'bad'}">${score} / 4 ճիշտ համապատասխանեցում։ ${score===4?'Գերազանց աշխատանք։':'Փորձիր կրկին՝ նայելով իրադարձությունների քարտերին։'}</span>`;});
+
+// Ամփոփիչ թեստ
+const quizQs=[
+ {q:'Ո՞ր մեթոդն է օգտագործվում իրադարձության ունկնդիր ավելացնելու համար։',o:['getElementById()','addEventListener()','querySelectorAll()'],a:1,e:'addEventListener()-ը տարրին կապում է իրադարձության ունկնդիր։'},
+ {q:'Ո՞ր իրադարձությունն է արձագանքում կոճակի սեղմմանը։',o:['input','submit','click'],a:2,e:'click իրադարձությունն առաջանում է տարրի վրա սեղմելիս։'},
+ {q:'Ի՞նչ է անում preventDefault() մեթոդը։',o:['Կանխում է լռելյայն գործողությունը','Ջնջում է HTML տարրը','Ավելացնում է նոր իրադարձություն'],a:0,e:'Օրինակ՝ submit-ի ժամանակ կանխում է էջի լռելյայն վերալիցքավորումը։'},
+ {q:'Ի՞նչ է event.target-ը։',o:['Իրադարձության անունը','Այն տարրը, որի վրա տեղի է ունեցել իրադարձությունը','HTML փաստաթղթի վերնագիրը'],a:1,e:'event.target-ը ցույց է տալիս այն տարրը, որի վրա սկզբնապես տեղի է ունեցել իրադարձությունը։'},
+ {q:'Ո՞ր իրադարձությունն է հարմար տեքստային դաշտի ընթացիկ մուտքագրումը հետևելու համար։',o:['mouseover','input','mouseout'],a:1,e:'input իրադարձությունը գործարկվում է, երբ օգտատերը փոխում է դաշտի արժեքը։'}
+];let qi=0,qanswers={};function renderQuiz(){const q=quizQs[qi];document.getElementById('quizCount').textContent=`Հարց ${qi+1} / ${quizQs.length}`;document.getElementById('quizProgress').style.width=(Object.keys(qanswers).length/quizQs.length*100)+'%';document.getElementById('quizArea').innerHTML=`<div class="question"><b>${q.q}</b><div class="options">${q.o.map((v,i)=>`<button class="option ${qanswers[qi]===i?'chosen':''}">${v}</button>`).join('')}</div><div class="feedback">${qanswers[qi]!==undefined?`<span class="${qanswers[qi]===q.a?'good':'bad'}">${qanswers[qi]===q.a?'Ճիշտ է։':'Ճիշտ պատասխան՝ '+q.o[q.a]+'.'} </span>${q.e}`:''}</div></div>`;document.querySelectorAll('#quizArea .option').forEach((b,i)=>b.addEventListener('click',()=>{qanswers[qi]=i;renderQuiz()}));}
+document.getElementById('quizNext').addEventListener('click',()=>{if(qanswers[qi]===undefined){document.getElementById('quizArea').insertAdjacentHTML('beforeend','<p class="feedback bad">Նախ ընտրիր պատասխանը։</p>');return}if(qi<quizQs.length-1){qi++;renderQuiz()}else{const score=quizQs.filter((q,i)=>qanswers[i]===q.a).length;document.getElementById('quizFinal').classList.remove('hidden');document.getElementById('quizScore').textContent=`${score} / ${quizQs.length}`;document.getElementById('quizMessage').textContent=score===5?'Գերազանց։ Դու պատրաստ ես իրադարձությունները կիրառել նախագծում։':score>=3?'Լավ աշխատանք։ Կրկնիր ֆլեշ քարտերը և փորձիր ևս մեկ անգամ։':'Կրկին ուսումնասիրիր նոր նյութը և փորձարկիր լաբորատորիան։';document.getElementById('quizNext').disabled=true;}});document.getElementById('quizRestart').addEventListener('click',()=>{qi=0;qanswers={};document.getElementById('quizFinal').classList.add('hidden');document.getElementById('quizNext').disabled=false;renderQuiz()});renderQuiz();
+</script>
+</body></html>
